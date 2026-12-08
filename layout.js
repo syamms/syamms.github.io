@@ -11,6 +11,7 @@ const SITE = {
   // Top menu: [label, file]
   menu: [
     ["Home", "index.html"],
+    ["Projects", "projects.html"],
     ["Publications", "publications.html"],
     ["Teaching", "teaching.html"],
     ["Honors", "honors.html"],
@@ -33,7 +34,7 @@ const SITE = {
      ["fa-brands fa-linkedin", "LinkedIn", "https://www.linkedin.com/in/s-ms/"],
   ],
 
-//  updated: "2026-11-25"
+  updated: "2026-12-08"
 };
 
 /* ---------- builds the page (no need to edit below) ---------- */
@@ -41,7 +42,7 @@ const SITE = {
   const here = location.pathname.split("/").pop() || "index.html";
 
   const menu = SITE.menu.map(([label, file]) =>
-    `<a href="${file}"${file === here ? ' class="active"' : ""}>${label}</a>`).join("");
+    `<a href="${file}"${(file === here || (file === "teaching.html" && here.startsWith("course-")) || (file === "projects.html" && here.startsWith("project-"))) ? ' class="active"' : ""}>${label}</a>`).join("");
 
   const follow = SITE.follow.map(([icon, text, link]) => {
     const inner = `<i class="${icon}"></i><span>${text}</span>`;
@@ -69,6 +70,6 @@ const SITE = {
 
   document.body.insertAdjacentHTML("beforeend", `
     <footer class="page-footer">
-      <div>© ${new Date().getFullYear()} ${SITE.name}. Site last updated ${SITE.updated}.</div>
+      <div>© ${new Date().getFullYear()} ${SITE.name} · Site last updated ${SITE.updated}.</div>
     </footer>`);
 })();
