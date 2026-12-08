@@ -86,7 +86,7 @@ table.info th { text-align: left; width: 180px; color: var(--muted); font-weight
 table.info td { padding: 6px 0; }
 table.mat th { text-align: left; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-bottom: 1px solid var(--border-dark); padding: 6px 8px; }
 table.mat td { border-bottom: 1px solid var(--border); padding: 8px; vertical-align: top; }
-table.mat td:last-child { white-space: nowrap; }
+table.mat td .pill { white-space: nowrap; }
 table.mat td .pill { margin: 0 4px 4px 0; }
 table.syl td:nth-child(2) { font-size: 0.92rem; }
 table.syl td:last-child { text-align: center; }
@@ -131,5 +131,7 @@ figure.fig figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 6px
   .author-links.open { display: block; }
   .entry { grid-template-columns: 1fr; gap: 0; }
   .project-card { grid-template-columns: 1fr; }
+  table.mat, table.info { display: block; overflow-x: auto; }
+  table.info th { width: 110px; padding-right: 10px; }
   .figs2 { grid-template-columns: 1fr; }
 }
