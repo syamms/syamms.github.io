@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two-Stage Grid-Connected PV System Using Cuk Converter | Dr. Syam M. S.</title>
+<meta name="description" content="M.Tech research project by Dr. Syam M. S. on a two-stage grid-connected photovoltaic system using a Cuk converter: simulation, hardware prototype, results and publications.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<main id="content">
+<a class="back" href="projects.html">← Back to Projects</a>
+<h1>Two-Stage Grid-Connected PV System Using Cuk Converter</h1>
+<div class="tags"><span>Photovoltaics</span><span>Power electronics</span><span>MPPT</span><span>Grid integration</span><span>Hardware prototype</span></div>
+
+<div class="facts">
+  <div class="fact"><div class="k">Type</div><div class="v">M.Tech research</div></div>
+  <div class="fact"><div class="k">Institution</div><div class="v">Amrita Vishwa Vidyapeetham</div></div>
+  <div class="fact"><div class="k">Outputs</div><div class="v">2 IEEE conference papers · 1 journal paper</div></div>
+  <div class="fact"><div class="k">Recognition</div><div class="v">Best Paper of the Session, AICERA-ICMiCR 2013</div></div>
+</div>
+
+<h2>Overview</h2>
+<p>
+  A grid-connected photovoltaic system (GCPVS) must draw the maximum available power from the PV array and
+  inject it into the grid with good power quality. Two-stage systems, a DC/DC converter followed by an inverter,
+  handle changes in irradiance, temperature and shading well, but the extra converter adds losses. Most
+  two-stage designs use a boost converter, whose pulsating currents add ripple. This project studies the
+  <strong>Cuk converter</strong> as the first stage instead: its inductors at both input and output give
+  continuous, low-ripple currents and low switching losses.
+</p>
+
+<figure class="fig">
+  <img src="images/projects/pv-system.svg" alt="Block diagram of the two-stage grid-connected PV system">
+  <figcaption>System architecture. The Cuk converter tracks the maximum power point; the inverter holds the DC-link voltage and injects synchronized current into the grid.</figcaption>
+</figure>
+
+<h2>Objectives</h2>
+<ol>
+  <li>Model and simulate a two-stage, three-phase GCPVS using a Cuk converter, and compare it with the conventional boost-converter design.</li>
+  <li>Build and test a hardware prototype of a single-phase GCPVS using an isolated Cuk converter, synchronized to the grid.</li>
+</ol>
+
+<h2>Method</h2>
+<h3>Simulation (MATLAB/Simulink)</h3>
+<ul>
+  <li><strong>PV array model</strong> built from the single-diode solar-cell equations.</li>
+  <li><strong>Cuk converter</strong> designed for 150 V input, 500 V output, 2 kW and 50 kHz switching, alongside a boost converter of the same rating for comparison.</li>
+  <li><strong>MPPT</strong> by the incremental conductance algorithm, chosen over perturb-and-observe because it avoids oscillation around the maximum power point and copes better with fast-changing conditions.</li>
+  <li><strong>Inverter control</strong> by the DC-bus voltage algorithm: a PI regulator holds the DC-link voltage, a PLL synchronizes with the grid, and a hysteresis current controller generates the switching pulses of the three-phase inverter.</li>
+</ul>
+<h3>Hardware prototype</h3>
+<ul>
+  <li>Designed for a single PV module of about 100 W (open-circuit voltage 37 V, short-circuit current 4.4 A).</li>
+  <li><strong>Isolated Cuk converter</strong> with coupled inductors and a high-frequency transformer, under current-mode control with the UC3842 controller IC.</li>
+  <li><strong>Centre-tapped inverter</strong> driven by the SG3525 PWM controller, synchronized to the grid through zero-crossing detectors.</li>
+</ul>
+
+<figure class="fig">
+  <img src="images/projects/pv-hardware-setup.jpg" alt="Hardware test setup of the single-phase GCPVS">
+  <figcaption>Hardware test setup of the single-phase GCPVS using an isolated Cuk converter (left) and the converter and control boards (right). From Syam M. S. and T. Sreejith Kailas, IEEE C2SPCA 2013, © IEEE.</figcaption>
+</figure>
+
+<h2>Results</h2>
+<figure class="fig narrow">
+  <img src="images/projects/pv-efficiency.svg" alt="Bar chart: boost converter 57 percent, Cuk converter 66 percent efficiency">
+  <figcaption>Overall efficiency of the simulated system with each converter.</figcaption>
+</figure>
+<div class="highlight">
+  <ul>
+    <li>Both converters held the DC-link voltage constant under MPPT, but the Cuk converter's output current had noticeably lower ripple, which helps power quality.</li>
+    <li>Overall system efficiency rose from <strong>57% with the boost converter to 66% with the Cuk converter</strong>.</li>
+    <li>The inverter output was successfully synchronized with the three-phase grid in simulation.</li>
+    <li>The hardware prototype stepped the PV voltage up or down as irradiance changed, held the converter output voltage, and its inverter current was synchronized with the grid.</li>
+  </ul>
+</div>
+
+<h2>Conclusion</h2>
+<p>
+  The Cuk converter is an efficient alternative to the boost converter in two-stage grid-connected PV
+  systems, with lower current ripple and higher overall efficiency, and the hardware prototype confirmed
+  that the approach works in practice. Islanding detection was identified as the next step needed for a
+  complete grid-interactive system.
+</p>
+
+<h2>Publications</h2>
+<div class="pub">
+  <div class="pub-title">Hardware Implementation of GCPVS Using Isolated Cuk Converter</div>
+  <div class="pub-meta"><b>Syam M. S.</b> and T. Sreejith Kailas — <em>IEEE International Conference on Emerging Trends in Communication, Control, Signal Processing and Computing Applications (C2SPCA)</em>, Bangalore, India, 2013.</div>
+  <div class="btns"><a class="pill" href="https://doi.org/10.1109/C2SPCA.2013.6749380" target="_blank">DOI</a></div>
+</div>
+<div class="pub">
+  <div class="pub-title">Grid Connected PV System Using Cuk Converter <span class="badge">Best Paper of the Session</span></div>
+  <div class="pub-meta"><b>Syam M. S.</b> and T. Sreejith Kailas — <em>IEEE International Conference on Microelectronics, Communication and Renewable Energy (AICERA-ICMiCR)</em>, Kerala, India, 2013.</div>
+  <div class="btns"><a class="pill" href="https://doi.org/10.1109/AICERA-ICMiCR.2013.6576036" target="_blank">DOI</a></div>
+</div>
+<div class="pub">
+  <div class="pub-title">Two Stage Grid Connected PV System Using Cuk Converter</div>
+  <div class="pub-meta"><b>Syam M. S.</b> and T. Sreejith Kailas — <em>International Journal of Scientific &amp; Engineering Research</em>, vol. 4, no. 8, August 2013.</div>
+</div>
+
+<h2>Team</h2>
+<p>
+  Syam M. S. (M.Tech student), supervised by
+  <a href="https://www.amrita.edu/faculty/sreejithkailas/" target="_blank">T. Sreejith Kailas</a>,
+  Department of Electrical and Electronics Engineering, Amrita Vishwa Vidyapeetham.
+</p>
+
+</main>
+</div>
+<!-- Menu, sidebar and footer come from layout.js -->
+<script src="layout.js"></script>
+</body>
+</html>

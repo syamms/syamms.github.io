@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="be" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+    <marker id="bi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6a4c9c"/></marker>
+  </defs>
+  <rect width="880" height="430" fill="#fff"/>
+  <text x="440" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#313537">IRS-aided wireless-powered IIoT network</text>
+
+  <!-- IRS -->
+  <g transform="translate(360,55)">
+    <rect width="160" height="70" rx="6" fill="#eef5f7" stroke="#2f7f93" stroke-width="2"/>
+    <g fill="#2f7f93" opacity="0.75">
+      <rect x="12" y="10" width="14" height="14"/><rect x="32" y="10" width="14" height="14"/><rect x="52" y="10" width="14" height="14"/><rect x="72" y="10" width="14" height="14"/><rect x="92" y="10" width="14" height="14"/><rect x="112" y="10" width="14" height="14"/><rect x="132" y="10" width="14" height="14"/>
+      <rect x="12" y="30" width="14" height="14"/><rect x="32" y="30" width="14" height="14"/><rect x="52" y="30" width="14" height="14"/><rect x="72" y="30" width="14" height="14"/><rect x="92" y="30" width="14" height="14"/><rect x="112" y="30" width="14" height="14"/><rect x="132" y="30" width="14" height="14"/>
+    </g>
+    <text x="80" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#313537">IRS</text><text x="172" y="30" font-size="12" fill="#494e52">M reflecting elements,</text><text x="172" y="46" font-size="12" fill="#494e52">tunable phase shifts θ</text>
+  </g>
+
+  <!-- PS -->
+  <g transform="translate(40,200)">
+    <rect width="140" height="70" rx="8" fill="#fbe5cf" stroke="#d9822b" stroke-width="2"/>
+    <g stroke="#313537" stroke-width="2"><line x1="40" y1="0" x2="40" y2="-22"/><line x1="70" y1="0" x2="70" y2="-22"/><line x1="100" y1="0" x2="100" y2="-22"/></g>
+    <text x="70" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#313537">Power station (PS)</text>
+    <text x="70" y="52" text-anchor="middle" font-size="11" fill="#494e52">energy beamforming</text>
+  </g>
+
+  <!-- IR -->
+  <g transform="translate(700,200)">
+    <rect width="140" height="70" rx="8" fill="#e6def2" stroke="#6a4c9c" stroke-width="2"/>
+    <g stroke="#313537" stroke-width="2"><line x1="40" y1="0" x2="40" y2="-22"/><line x1="70" y1="0" x2="70" y2="-22"/><line x1="100" y1="0" x2="100" y2="-22"/></g>
+    <text x="70" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#313537">Info. receiver (IR)</text>
+    <text x="70" y="52" text-anchor="middle" font-size="11" fill="#494e52">receive beamforming</text>
+  </g>
+
+  <!-- WDs -->
+  <g transform="translate(330,250)">
+    <rect width="220" height="70" rx="8" fill="#fff" stroke="#313537" stroke-width="2" stroke-dasharray="4 3"/>
+    <g fill="#fff" stroke="#313537" stroke-width="1.6">
+      <rect x="22" y="14" width="40" height="26" rx="4"/><rect x="90" y="14" width="40" height="26" rx="4"/><rect x="158" y="14" width="40" height="26" rx="4"/>
+    </g>
+    <g font-size="11" text-anchor="middle" fill="#313537"><text x="42" y="31">WD1</text><text x="110" y="31">WD2</text><text x="178" y="31">WDK</text></g>
+    <text x="110" y="60" text-anchor="middle" font-size="12" fill="#494e52">single-antenna IIoT wireless devices</text>
+  </g>
+
+  <!-- links -->
+  <g fill="none" stroke-width="2.2">
+    <path d="M150 196 L364 112" stroke="#d9822b" marker-end="url(#be)"/>
+    <path d="M420 125 L420 246" stroke="#d9822b" marker-end="url(#be)"/>
+    <path d="M180 250 L326 278" stroke="#d9822b" stroke-dasharray="6 4" marker-end="url(#be)"/>
+    <path d="M470 246 L470 129" stroke="#6a4c9c" marker-end="url(#bi)"/>
+    <path d="M516 112 L730 196" stroke="#6a4c9c" marker-end="url(#bi)"/>
+    <path d="M554 278 L696 250" stroke="#6a4c9c" stroke-dasharray="6 4" marker-end="url(#bi)"/>
+  </g>
+  <g font-size="12" fill="#313537">
+    <text x="190" y="140">PS → IRS</text><text x="372" y="190" fill="#d9822b">energy</text><text x="478" y="190" fill="#6a4c9c">info</text><text x="620" y="140">IRS → IR</text>
+    <text x="196" y="292" fill="#7a8288">direct link</text><text x="610" y="292" fill="#7a8288">direct link</text>
+  </g>
+
+  <!-- frame -->
+  <g transform="translate(160,355)" font-size="12">
+    <text x="0" y="-8" font-size="13" font-weight="700" fill="#313537">Harvest-then-transmit frame</text>
+    <rect x="0" y="0" width="230" height="38" fill="#fbe5cf" stroke="#d9822b"/>
+    <rect x="230" y="0" width="330" height="38" fill="#e6def2" stroke="#6a4c9c"/>
+    <text x="115" y="24" text-anchor="middle" fill="#313537">WET: PS → WDs  (τ0)</text>
+    <text x="395" y="24" text-anchor="middle" fill="#313537">WIT: all WDs → IR simultaneously  (τ1)</text>
+  </g>
+</svg>

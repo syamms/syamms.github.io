@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#313537"/></marker></defs>
+  <rect width="880" height="300" fill="#fff"/>
+  <text x="440" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#313537">Solution approach</text>
+  <g font-size="12" text-anchor="middle" fill="#313537">
+    <rect x="20" y="60" width="170" height="80" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="105" y="88" font-weight="700">Energy-efficiency</text><text x="105" y="104" font-weight="700">maximization</text><text x="105" y="124" fill="#494e52">non-convex, fractional</text>
+
+    <rect x="240" y="60" width="170" height="80" rx="8" fill="#e9f3f6" stroke="#2f7f93" stroke-width="1.8"/>
+    <text x="325" y="88" font-weight="700">Dinkelbach method</text><text x="325" y="108" fill="#494e52">fractional → subtractive</text><text x="325" y="124" fill="#494e52">form</text>
+
+    <rect x="460" y="44" width="200" height="112" rx="8" fill="#e9f3f6" stroke="#2f7f93" stroke-width="1.8"/>
+    <text x="560" y="66" font-weight="700">Decompose into subproblems</text>
+    <text x="560" y="88" fill="#494e52">IR receive beamformer</text>
+    <text x="560" y="104" fill="#494e52">IRS phase shifts</text>
+    <text x="560" y="120" fill="#494e52">PS energy beamformer</text>
+    <text x="560" y="136" fill="#494e52">WET / WIT time allocation</text>
+
+    <rect x="710" y="60" width="150" height="80" rx="8" fill="#eef2e6" stroke="#5f7d2e" stroke-width="1.8"/>
+    <text x="785" y="88" font-weight="700">Alternating</text><text x="785" y="104" font-weight="700">optimization</text><text x="785" y="124" fill="#494e52">converges in 2–4 iterations</text>
+  </g>
+  <g stroke="#313537" stroke-width="2" marker-end="url(#m)"><line x1="190" y1="100" x2="236" y2="100"/><line x1="410" y1="100" x2="456" y2="100"/><line x1="660" y1="100" x2="706" y2="100"/></g>
+  <path d="M785 140 L785 170 L560 170 L560 160" fill="none" stroke="#5f7d2e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#m)"/>
+  <text x="680" y="186" font-size="11" fill="#5f7d2e" text-anchor="middle">repeat until convergence</text>
+
+  <g font-size="12" fill="#313537">
+    <rect x="20" y="215" width="410" height="64" rx="8" fill="#fff" stroke="#e2e4e5"/>
+    <text x="36" y="238" font-weight="700">Beamformers and IRS phases</text>
+    <text x="36" y="258" fill="#494e52">via generalized Rayleigh-quotient (eigenvector) solutions</text>
+    <rect x="450" y="215" width="410" height="64" rx="8" fill="#fff" stroke="#e2e4e5"/>
+    <text x="466" y="238" font-weight="700">Low-complexity variants</text>
+    <text x="466" y="258" fill="#494e52">fixed MRT at the PS and ZF receive beamforming at the IR</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy-Efficient IRS-Aided Wireless-Powered IIoT Networks | Dr. Syam M. S.</title>
+<meta name="description" content="Research project by Dr. Syam M. S. on energy-efficient intelligent reflecting surface (IRS) aided wireless-powered industrial IoT networks: objective, method, results and publications.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<main id="content">
+<a class="back" href="projects.html">← Back to Projects</a>
+<h1>Energy-Efficient IRS-Aided Wireless-Powered IIoT Networks</h1>
+<div class="tags"><span>Intelligent reflecting surface</span><span>Wireless power transfer</span><span>Industrial IoT</span><span>Beamforming</span><span>Energy efficiency</span></div>
+
+<div class="facts">
+  <div class="fact"><div class="k">Type</div><div class="v">Ph.D. research</div></div>
+  <div class="fact"><div class="k">Institution</div><div class="v">Shenzhen University</div></div>
+  <div class="fact"><div class="k">Outputs</div><div class="v">IEEE Systems Journal · Chinese patent</div></div>
+</div>
+
+<h2>Overview</h2>
+<p>
+  Industrial IoT (IIoT) sensors are often battery-limited and hard to reach, which makes radio-frequency
+  wireless power transfer attractive. Its weakness is severe path loss: little energy reaches the
+  devices, so their uplink data rates and the network's energy efficiency stay low. This project adds an
+  <strong>intelligent reflecting surface (IRS)</strong>, a low-cost panel of passive elements whose phase
+  shifts can be tuned, to steer both the energy signals and the information signals toward where they are needed.
+</p>
+
+<figure class="fig">
+  <img src="images/projects/irs-iiot-system.svg" alt="System model: power station, IRS, wireless devices and information receiver">
+  <figcaption>System model. A multi-antenna power station charges the devices through the direct link and the IRS; the devices then use the harvested energy to send data to a multi-antenna information receiver.</figcaption>
+</figure>
+
+<h2>Objective</h2>
+<p>Maximize the <strong>energy efficiency</strong> of the whole network (bits delivered per joule consumed) by jointly optimizing:</p>
+<ul>
+  <li>the energy beamformer at the power station (PS),</li>
+  <li>the receive beamformer at the information receiver (IR),</li>
+  <li>the phase shifts of the IRS elements, and</li>
+  <li>the split of time between wireless energy transfer (WET) and wireless information transfer (WIT),</li>
+</ul>
+<p>subject to the PS transmit-power limit, the total time constraint and the unit-modulus IRS constraints.</p>
+
+<h2>Method</h2>
+<figure class="fig">
+  <img src="images/projects/irs-iiot-method.svg" alt="Solution approach flow chart">
+  <figcaption>Solution approach for the non-convex fractional energy-efficiency problem.</figcaption>
+</figure>
+<ol>
+  <li><strong>Dinkelbach transformation:</strong> the fractional objective (rate ÷ energy) is rewritten in subtractive form.</li>
+  <li><strong>Decomposition:</strong> the problem is split into subproblems for the receive beamformer, the IRS phase shifts, the energy beamformer and the time allocation. Each is solved in closed or tractable form; the beamformer and IRS subproblems use generalized Rayleigh-quotient (eigenvector) solutions.</li>
+  <li><strong>Alternating optimization:</strong> the subproblems are solved in turn until the solution converges, typically within 2–4 iterations.</li>
+  <li><strong>Low-complexity designs:</strong> fixed maximum ratio transmission (MRT) at the PS and zero-forcing receive beamforming (ZFRB) at the IR, for hardware-limited deployments.</li>
+  <li><strong>Practical IRS:</strong> performance is also evaluated with discrete (quantized) phase shifts, including a 1-bit IRS.</li>
+</ol>
+
+<h2>Results</h2>
+<figure class="fig narrow">
+  <img src="images/projects/irs-iiot-energy-efficiency.png" alt="Energy efficiency versus number of IRS elements">
+  <figcaption>Energy efficiency versus the number of IRS elements. The proposed scheme outperforms all benchmarks; efficiency peaks at a moderate IRS size and then falls as the circuit power of extra elements outweighs their gain. Figure from Syam M. S. et al., <em>IEEE Systems Journal</em>, 2023 (Fig. 7), © IEEE.</figcaption>
+</figure>
+<div class="highlight">
+  <ul>
+    <li>The proposed design achieved higher energy efficiency than all benchmark schemes (random IRS phases, no IRS, and IRS without direct links) and than the low-complexity MRT/ZFRB designs.</li>
+    <li>Energy efficiency first rises and then falls as IRS elements are added, so the IRS should be sized, not simply made larger.</li>
+    <li>IRS placement matters: efficiency changes with the IRS's distance from the power station, for both separate and co-located PS/IR layouts.</li>
+    <li>Optimizing the WET/WIT time split is essential; in the simulated setup the best downlink energy-transfer share was 0.3 of the frame.</li>
+    <li>Even an IRS with 1-bit phase control gave a much larger efficiency gain than a system without an IRS.</li>
+  </ul>
+</div>
+
+<h2>Conclusion</h2>
+<p>
+  An IRS that assists both the charging and the data-transmission phases can substantially raise the energy
+  efficiency of wireless-powered IIoT networks. The proposed alternating-optimization framework converges
+  quickly, its low-complexity variants suit practical hardware, and the gains hold with low-resolution IRS phase control.
+</p>
+
+<h2>Publications and Patent</h2>
+<div class="pub">
+  <div class="pub-title">Energy-Efficient Intelligent Reflecting Surface Aided Wireless-Powered IIoT Networks</div>
+  <div class="pub-meta"><b>Syam M. S.</b>, Sheng Luo, Yueling Che, Kaishun Wu, and Victor C. M. Leung — <em>IEEE Systems Journal</em>, vol. 17, no. 2, pp. 2534–2545, June 2023.</div>
+  <div class="btns"><a class="pill" href="https://doi.org/10.1109/JSYST.2022.3186964" target="_blank">DOI</a></div>
+</div>
+<div class="pub">
+  <div class="pub-title">Intelligent Reflector Assisted Wireless Communication System</div>
+  <div class="pub-meta">Kaishun Wu, Sheng Luo, Yueling Che, Xiaotong Wang, <b>Syam M. S.</b> — Chinese Patent CN113726383B, CNIPA, 2023.</div>
+  <div class="btns"><a class="pill" href="https://patentscope.wipo.int/search/en/detail.jsf?docPN=CN113726383" target="_blank">WIPO Patentscope</a></div>
+</div>
+
+<h2>Team</h2>
+<p>
+  Syam M. S., with <a href="https://aisc.szu.edu.cn/info/1060/1276.htm" target="_blank">Sheng Luo</a>,
+  <a href="https://yuelingche.github.io/" target="_blank">Yueling Che</a>,
+  <a href="https://kaishun-wu.github.io/" target="_blank">Kaishun Wu</a> (Shenzhen University) and Victor C. M. Leung.
+</p>
+
+</main>
+</div>
+<!-- Menu, sidebar and footer come from layout.js -->
+<script src="layout.js"></script>
+</body>
+</html>

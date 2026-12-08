@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#313537"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7f93"/></marker>
+  </defs>
+  <rect width="880" height="330" fill="#fff"/>
+  <text x="440" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#313537">Two-stage grid-connected PV system</text>
+
+  <!-- PV array -->
+  <g transform="translate(30,70)">
+    <rect width="130" height="100" rx="8" fill="#fff6dd" stroke="#c99a1d" stroke-width="2"/>
+    <g fill="#2a4f7a">
+      <rect x="18" y="16" width="28" height="20"/><rect x="51" y="16" width="28" height="20"/><rect x="84" y="16" width="28" height="20"/>
+      <rect x="18" y="40" width="28" height="20"/><rect x="51" y="40" width="28" height="20"/><rect x="84" y="40" width="28" height="20"/>
+    </g>
+    <text x="65" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#313537">PV array</text>
+  </g>
+
+  <!-- Cuk converter -->
+  <g transform="translate(220,70)">
+    <rect width="160" height="100" rx="8" fill="#e9f3f6" stroke="#2f7f93" stroke-width="2"/>
+    <text x="80" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#313537">Cuk converter</text>
+    <text x="80" y="58" text-anchor="middle" font-size="12" fill="#494e52">DC/DC stage 1</text>
+    <text x="80" y="78" text-anchor="middle" font-size="12" fill="#494e52">low input &amp; output ripple</text>
+  </g>
+
+  <!-- DC link -->
+  <g transform="translate(440,70)">
+    <rect width="90" height="100" rx="8" fill="#f4f4f4" stroke="#7a8288" stroke-width="2"/>
+    <text x="45" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#313537">DC link</text>
+    <text x="45" y="66" text-anchor="middle" font-size="12" fill="#494e52">V_dc</text>
+  </g>
+
+  <!-- Inverter -->
+  <g transform="translate(590,70)">
+    <rect width="140" height="100" rx="8" fill="#e9f3f6" stroke="#2f7f93" stroke-width="2"/>
+    <text x="70" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#313537">Inverter</text>
+    <text x="70" y="60" text-anchor="middle" font-size="12" fill="#494e52">DC/AC stage 2</text>
+    <text x="70" y="78" text-anchor="middle" font-size="12" fill="#494e52">3-phase VSI</text>
+  </g>
+
+  <!-- Grid -->
+  <g transform="translate(780,70)">
+    <rect width="80" height="100" rx="8" fill="#eef2e6" stroke="#5f7d2e" stroke-width="2"/>
+    <path d="M40 22 L28 50 L52 50 Z M40 22 L40 82 M22 62 L58 62" stroke="#5f7d2e" stroke-width="2" fill="none"/>
+    <text x="40" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#313537">Grid</text>
+  </g>
+
+  <!-- power flow arrows -->
+  <g stroke="#313537" stroke-width="2.5" marker-end="url(#ar)">
+    <line x1="160" y1="120" x2="216" y2="120"/>
+    <line x1="380" y1="120" x2="436" y2="120"/>
+    <line x1="530" y1="120" x2="586" y2="120"/>
+    <line x1="730" y1="120" x2="776" y2="120"/>
+  </g>
+
+  <!-- control blocks -->
+  <g transform="translate(200,225)">
+    <rect width="200" height="70" rx="8" fill="#fff" stroke="#2f7f93" stroke-dasharray="5 4" stroke-width="1.8"/>
+    <text x="100" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7f93">MPPT controller</text>
+    <text x="100" y="48" text-anchor="middle" font-size="12" fill="#494e52">Incremental conductance</text>
+  </g>
+  <g transform="translate(540,225)">
+    <rect width="240" height="70" rx="8" fill="#fff" stroke="#2f7f93" stroke-dasharray="5 4" stroke-width="1.8"/>
+    <text x="120" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#2f7f93">Inverter controller</text>
+    <text x="120" y="44" text-anchor="middle" font-size="12" fill="#494e52">DC-bus voltage (PI) + PLL</text>
+    <text x="120" y="60" text-anchor="middle" font-size="12" fill="#494e52">+ hysteresis current control</text>
+  </g>
+  <g stroke="#2f7f93" stroke-width="1.8" fill="none">
+    <path d="M95 170 L95 260 L196 260" marker-end="url(#ag)"/>
+    <path d="M300 225 L300 174" marker-end="url(#ag)"/>
+    <path d="M485 170 L485 260 L536 260" marker-end="url(#ag)"/>
+    <path d="M660 225 L660 174" marker-end="url(#ag)"/>
+    <path d="M820 170 L820 260 L784 260" marker-end="url(#ag)"/>
+  </g>
+  <text x="102" y="210" font-size="11" fill="#2f7f93">V_pv, I_pv</text>
+  <text x="308" y="205" font-size="11" fill="#2f7f93">duty ratio</text>
+  <text x="492" y="210" font-size="11" fill="#2f7f93">V_dc</text>
+  <text x="668" y="205" font-size="11" fill="#2f7f93">gate pulses</text>
+  <text x="790" y="210" font-size="11" fill="#2f7f93">v, i grid</text>
+</svg>

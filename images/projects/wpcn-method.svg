@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" font-family="Helvetica, Arial, sans-serif">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#313537"/></marker></defs>
+  <rect width="880" height="250" fill="#fff"/>
+  <text x="440" y="26" text-anchor="middle" font-size="17" font-weight="700" fill="#313537">Solution approach</text>
+  <g font-size="12" text-anchor="middle" fill="#313537">
+    <rect x="20" y="55" width="190" height="90" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>
+    <text x="115" y="82" font-weight="700">P1: max DL + UL</text><text x="115" y="98" font-weight="700">sum throughput</text><text x="115" y="120" fill="#494e52">non-convex (coupled time</text><text x="115" y="135" fill="#494e52">and power variables)</text>
+
+    <rect x="250" y="55" width="180" height="90" rx="8" fill="#e9f3f6" stroke="#2f7f93" stroke-width="1.8"/>
+    <text x="340" y="82" font-weight="700">Change of variables</text><text x="340" y="104" fill="#494e52">energy = power × time</text><text x="340" y="120" fill="#494e52">→ convex problem</text>
+
+    <rect x="470" y="55" width="180" height="90" rx="8" fill="#e9f3f6" stroke="#2f7f93" stroke-width="1.8"/>
+    <text x="560" y="82" font-weight="700">Lagrange duality</text><text x="560" y="104" fill="#494e52">dual decomposition,</text><text x="560" y="120" fill="#494e52">ellipsoid method</text>
+
+    <rect x="690" y="55" width="170" height="90" rx="8" fill="#eef2e6" stroke="#5f7d2e" stroke-width="1.8"/>
+    <text x="775" y="82" font-weight="700">Optimal time and</text><text x="775" y="98" font-weight="700">power allocation</text><text x="775" y="120" fill="#494e52">for H-AP and users</text>
+  </g>
+  <g stroke="#313537" stroke-width="2" marker-end="url(#m)"><line x1="210" y1="100" x2="246" y2="100"/><line x1="430" y1="100" x2="466" y2="100"/><line x1="650" y1="100" x2="686" y2="100"/></g>
+  <g font-size="12" fill="#313537">
+    <rect x="20" y="170" width="840" height="60" rx="8" fill="#fff" stroke="#e2e4e5"/>
+    <text x="36" y="194" font-weight="700">P2 (fairness): maximize UL sum throughput subject to a minimum DL rate</text>
+    <text x="36" y="214" fill="#494e52">Introduced after P1 showed unfair DL-versus-UL rate allocation; solved optimally with the same transformation and duality method.</text>
+  </g>
+</svg>

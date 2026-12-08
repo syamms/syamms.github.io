@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joint Downlink–Uplink Optimization in Wireless-Powered Communication Networks | Dr. Syam M. S.</title>
+<meta name="description" content="Research project by Dr. Syam M. S. on joint downlink and uplink throughput optimization in wireless-powered communication networks (WPCNs): objective, method, results and publications.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<main id="content">
+<a class="back" href="projects.html">← Back to Projects</a>
+<h1>Joint Downlink–Uplink Optimization in Wireless-Powered Communication Networks</h1>
+<div class="tags"><span>WPCN</span><span>Energy harvesting</span><span>Resource allocation</span><span>Convex optimization</span><span>Indoor IoT</span></div>
+
+<div class="facts">
+  <div class="fact"><div class="k">Type</div><div class="v">Ph.D. research</div></div>
+  <div class="fact"><div class="k">Institution</div><div class="v">Shenzhen University</div></div>
+  <div class="fact"><div class="k">Outputs</div><div class="v">IET Communications · IEEE ICCC · IEEE ICCT</div></div>
+  <div class="fact"><div class="k">Recognition</div><div class="v">Best Paper of the Session, ICCT 2019</div></div>
+</div>
+
+<h2>Overview</h2>
+<p>
+  In a <strong>wireless-powered communication network (WPCN)</strong>, a hybrid access point (H-AP) charges
+  battery-free IoT devices by radio-frequency energy transfer, and the devices then use that energy to
+  communicate. Earlier WPCN designs assumed outdoor settings, where devices harvest energy only from the
+  H-AP's dedicated energy signal. Indoors, devices sit close to each other and to the H-AP, so they can also
+  harvest useful energy from <em>information</em> signals: the H-AP's downlink data and the other user's
+  uplink transmission. This project designs the network to exploit that extra energy.
+</p>
+
+<figure class="fig">
+  <img src="images/projects/wpcn-system.svg" alt="Two-user WPCN system model and time frame">
+  <figcaption>System model and time frame. Both users harvest energy from the H-AP's energy and information signals and from each other's uplink transmissions.</figcaption>
+</figure>
+
+<h2>Objectives</h2>
+<ol>
+  <li><strong>Maximize total throughput:</strong> jointly allocate time to downlink energy transfer, downlink information transfer and uplink information transfer, together with the transmit power of the H-AP and of each user, subject to each user's energy-causality constraint (IEEE ICCC 2019; IET Communications 2022, problem P1).</li>
+  <li><strong>Make uplink and downlink rates fair:</strong> maximize the users' uplink sum throughput while guaranteeing a minimum downlink rate, which matters for low-latency, uplink-heavy applications (IEEE ICCT 2019; IET Communications 2022, problem P2).</li>
+</ol>
+
+<h2>Method</h2>
+<figure class="fig">
+  <img src="images/projects/wpcn-method.svg" alt="Solution approach flow chart">
+  <figcaption>Both problems are non-convex; a change of variables makes them convex, and Lagrange duality gives the optimal time and power allocation.</figcaption>
+</figure>
+<ul>
+  <li>Time slots are shared by TDMA: downlink energy transfer, downlink information to each user, then uplink information from each user.</li>
+  <li>Each user's harvested energy (from all signals it receives) must cover its circuit power for receiving and decoding plus its uplink transmission.</li>
+  <li>The non-convex problems are transformed into convex ones and solved with Lagrange dual decomposition, updating the multipliers with the ellipsoid method.</li>
+  <li>The design is compared with benchmark schemes in which users harvest energy from fewer signal types: none of the information signals, only the H-AP's downlink information, or only the other user's uplink.</li>
+</ul>
+
+<h2>Results</h2>
+<div class="figs2">
+  <figure class="fig">
+    <img src="images/projects/wpcn-throughput-vs-distance.png" alt="Far-user throughput versus user-to-user distance">
+    <figcaption>Far-user (U1) throughput versus user-to-user distance. The proposed system is highest, and the gain grows as users come closer.</figcaption>
+  </figure>
+  <figure class="fig">
+    <img src="images/projects/wpcn-dl-ul-fairness.png" alt="User, downlink and uplink throughput versus distance">
+    <figcaption>Throughput of each user and the sums of downlink and uplink throughput versus distance, showing the downlink-versus-uplink imbalance that motivated problem P2.</figcaption>
+  </figure>
+</div>
+<p class="sub">Figures from Syam M. S. et al., <em>IET Communications</em>, 2022 (Figs. 3 and 4), published open access under CC BY-NC-ND.</p>
+<div class="highlight">
+  <ul>
+    <li>Harvesting energy from information signals raises throughput substantially. At a 0.1 m user-to-user distance, the far user's throughput was about 4 bit/s/Hz, compared with about 3.3 bit/s/Hz for the best benchmark and about 0.25 bit/s/Hz when information signals are not harvested.</li>
+    <li>The far user benefits most from short device-to-device distances, which makes the design well suited to dense indoor IoT.</li>
+    <li>Maximizing total throughput alone produced an unfair split between downlink and uplink rates. The uplink-oriented formulation with a downlink-rate guarantee improved this fairness.</li>
+  </ul>
+</div>
+
+<h2>Conclusion</h2>
+<p>
+  Treating information signals as an additional energy source changes how a WPCN should be designed indoors.
+  Jointly optimizing downlink and uplink time and power, with every received signal counted as harvestable
+  energy, increases throughput, especially for the far user, and the fairness-aware formulation keeps
+  downlink and uplink performance balanced.
+</p>
+
+<h2>Publications</h2>
+<div class="pub">
+  <div class="pub-title">Optimal Downlink and Uplink Design in a Wireless Powered Two-User Indoor Communication System</div>
+  <div class="pub-meta"><b>Syam M. S.</b>, Yueling Che, Sheng Luo, and Kaishun Wu — <em>IET Communications</em>, vol. 16, no. 7, pp. 745–759, 2022.</div>
+  <div class="btns"><a class="pill" href="https://doi.org/10.1049/cmu2.12368" target="_blank">DOI</a></div>
+</div>
+<div class="pub">
+  <div class="pub-title">Uplink Throughput Maximization for Low Latency in Wireless Powered Communication Networks <span class="badge">Best Paper of the Session</span></div>
+  <div class="pub-meta"><b>Syam M. S.</b>, Yueling Che, Sheng Luo, and Kaishun Wu — <em>19th IEEE International Conference on Communication Technology (ICCT)</em>, Xi'an, China, 2019, pp. 1002–1006.</div>
+  <div class="btns"><a class="pill" href="https://doi.org/10.1109/ICCT46805.2019.8947043" target="_blank">DOI</a></div>
+</div>
+<div class="pub">
+  <div class="pub-title">Joint Downlink-Uplink Throughput Optimization in Wireless Powered Communication Networks</div>
+  <div class="pub-meta"><b>Syam M. S.</b>, Yueling Che, Sheng Luo, and Kaishun Wu — <em>IEEE/CIC International Conference on Communications in China (ICCC)</em>, Changchun, China, 2019, pp. 852–857.</div>
+  <div class="btns"><a class="pill" href="https://doi.org/10.1109/ICCChina.2019.8855977" target="_blank">DOI</a></div>
+</div>
+
+<h2>Team</h2>
+<p>
+  Syam M. S., with <a href="https://yuelingche.github.io/" target="_blank">Yueling Che</a>,
+  <a href="https://aisc.szu.edu.cn/info/1060/1276.htm" target="_blank">Sheng Luo</a> and
+  <a href="https://kaishun-wu.github.io/" target="_blank">Kaishun Wu</a>, Shenzhen University.
+</p>
+
+</main>
+</div>
+<!-- Menu, sidebar and footer come from layout.js -->
+<script src="layout.js"></script>
+</body>
+</html>
