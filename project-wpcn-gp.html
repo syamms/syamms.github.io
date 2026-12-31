@@ -217,7 +217,7 @@
 
   <h3 class="sec">4.1 Optimized time allocation and its limitation</h3>
   <p class="sub">Below, the slot lengths are the ones that maximize the weighted sum throughput of (P1), computed live in your browser. Watch what happens to the individual users.</p>
-  <div class="warnbox"><strong>Limitation: the sum-throughput objective is unfair.</strong> Because a user harvests energy only during the <em>other</em> users' DL slots, the optimizer gives the DL time to only one or a few users and sets the other DL slots to zero; those users receive no DL information. A user that holds a DL slot harvests nothing during it, so its own UL slot may also become zero. Together with the doubly near-far effect, this can leave some users with almost no throughput. Raising the <strong>minimum slot length</strong> guarantees every user a small DL and UL slot, at a small cost in sum throughput.</div>
+  <div class="warnbox"><strong>Limitation:</strong> A user harvests energy only during the <em>other</em> users' DL slots, the optimizer gives the DL time to only one or a few users and sets the other DL slots to zero; those users receive no DL information. A user that holds a DL slot harvests nothing during it, so its own UL slot may also become zero. Together with the doubly near-far effect, this can leave some users with almost no throughput. Raising the minimum slot length guarantees every user a small DL and UL slot, at a small cost in sum throughput.</div>
   <div class="sim-grid">
     <div class="panel">
       <p class="phase" id="B-phase" aria-live="polite">&nbsp;</p>
@@ -250,7 +250,7 @@
         <dt>Unconstrained optimum</dt><dd id="B-r0">–</dd>
         <dt>Equal time allocation</dt><dd id="B-re">–</dd>
       </dl>
-      <p class="note">Throughput in bit/s/Hz. The minimum slot length is a percentage of the frame given to every DL and UL slot. It is an illustration added for this page, not part of the paper's formulation.</p>
+      <p class="note">Throughput in bit/s/Hz. The minimum slot length is a percentage of the frame given to every DL and UL slot. </p>
     </div>
   </div>
 </div>
