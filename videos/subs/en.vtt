@@ -1,0 +1,562 @@
+WEBVTT
+
+1
+00:00:01.152 --> 00:00:02.067
+Good afternoon.
+
+2
+00:00:02.087 --> 00:00:06.352
+I am Syam M. S. from Karunya Institute of Technology and Sciences, India.
+
+3
+00:00:06.372 --> 00:00:08.994
+I will present our paper on joint downlink
+
+4
+00:00:09.014 --> 00:00:12.707
+and uplink throughput maximization in wireless powered
+
+5
+00:00:12.767 --> 00:00:15.772
+communication network using geometric programming.
+
+6
+00:00:16.030 --> 00:00:19.535
+Going through this presentation, I will first introduce the motivation,
+
+7
+00:00:19.555 --> 00:00:22.659
+the system model and the formulated problem.
+
+8
+00:00:22.679 --> 00:00:27.706
+Thereafter, the GP based solution for the formulated problem will be introduced
+
+9
+00:00:27.726 --> 00:00:32.882
+and then I will discuss the results and will finally conclude this presentation.
+
+10
+00:00:33.256 --> 00:00:37.478
+Nowadays, we are using a lot of IoT devices in our daily life
+
+11
+00:00:37.498 --> 00:00:40.181
+and we have to power them continuously.
+
+12
+00:00:40.201 --> 00:00:45.858
+Changing battery continuously is not possible regularly as it's a tedious process.
+
+13
+00:00:46.234 --> 00:00:49.205
+RF wireless power transfer has emerged as a best
+
+14
+00:00:49.225 --> 00:00:52.834
+alternative to power this vast amount of IoT devices.
+
+15
+00:00:52.854 --> 00:00:56.811
+Therefore, wireless powered communication network has been developed
+
+16
+00:00:56.831 --> 00:01:00.654
+where a hybrid access point will power the users in the downlink
+
+17
+00:01:00.674 --> 00:01:03.153
+and collect their data in the uplink.
+
+18
+00:01:03.173 --> 00:01:09.181
+And the protocol that is utilized here is termed as harvest-then-transmit protocol.
+
+19
+00:01:09.201 --> 00:01:14.222
+This is now a standard baseline for wireless powered communication network.
+
+20
+00:01:14.470 --> 00:01:16.881
+In addition, there are several new technologies being
+
+21
+00:01:16.901 --> 00:01:19.846
+developed such as intelligent reflecting surfaces,
+
+22
+00:01:19.866 --> 00:01:23.373
+unmanned aerial vehicles, integrated sensing and communication.
+
+23
+00:01:23.393 --> 00:01:27.246
+These are integrated with wireless powered communication network
+
+24
+00:01:27.287 --> 00:01:33.365
+and these complex designs have been solved using successive convex approximation,
+
+25
+00:01:33.385 --> 00:01:36.724
+alternating algorithm or learning based algorithm.
+
+26
+00:01:36.744 --> 00:01:41.882
+However, geometric programming is an efficient algorithm for resource allocation
+
+27
+00:01:41.902 --> 00:01:47.142
+which has received little attention in wireless powered communication network.
+
+28
+00:01:47.162 --> 00:01:50.162
+It has not been used for the weighted downlink
+
+29
+00:01:50.182 --> 00:01:53.111
+and uplink time allocation of the basic protocol.
+
+30
+00:01:53.131 --> 00:01:56.429
+Thus, we contribute three things in this paper.
+
+31
+00:01:56.449 --> 00:01:58.879
+The joint time allocation problem,
+
+32
+00:01:58.899 --> 00:02:03.473
+its conversion into a sequence of GPs with a proven lower bound,
+
+33
+00:02:03.493 --> 00:02:08.240
+and an iterative algorithm benchmarked against its exact optimum
+
+34
+00:02:08.623 --> 00:02:10.411
+with runtime comparison.
+
+35
+00:02:10.875 --> 00:02:12.736
+Now we will see the system model.
+
+36
+00:02:12.756 --> 00:02:16.170
+In this paper, one hybrid access point is considered as
+
+37
+00:02:16.190 --> 00:02:21.627
+serving K battery free users over a unit length time frame
+
+38
+00:02:21.647 --> 00:02:27.446
+with a downlink phase and an uplink phase, both using time division multiple access.
+
+39
+00:02:27.466 --> 00:02:33.009
+In the downlink slot of user i, the hybrid access point sends information to user i
+
+40
+00:02:33.185 --> 00:02:36.126
+while all other users harvest energy.
+
+41
+00:02:36.510 --> 00:02:39.943
+In the uplink, each user sends its data using
+
+42
+00:02:39.963 --> 00:02:43.306
+the harvested energy to the hybrid access point.
+
+43
+00:02:43.633 --> 00:02:44.741
+With this knowledge,
+
+44
+00:02:44.761 --> 00:02:48.798
+we can write the equations for the downlink throughput of each user,
+
+45
+00:02:48.818 --> 00:02:53.750
+uplink throughput of each user, as well as the harvested energy of each user.
+
+46
+00:02:54.105 --> 00:02:59.813
+With this we will formulate the problem that is considered in this paper
+
+47
+00:02:59.833 --> 00:03:04.115
+that is to maximize the weighted sum throughput in downlink
+
+48
+00:03:04.135 --> 00:03:10.918
+and uplink subjected to the total time constraint and the non negativity of time
+
+49
+00:03:10.938 --> 00:03:16.319
+that is allocated to individual users during downlink and uplink.
+
+50
+00:03:17.186 --> 00:03:19.612
+This problem P1 is a convex problem,
+
+51
+00:03:19.632 --> 00:03:22.776
+so an interior point solver gives the global optimum
+
+52
+00:03:22.796 --> 00:03:25.097
+which we will use as a benchmark
+
+53
+00:03:25.117 --> 00:03:30.204
+and our goal here is to formulate a GP framework
+
+54
+00:03:30.224 --> 00:03:33.694
+that also extends to a non convex problem.
+
+55
+00:03:34.100 --> 00:03:38.279
+A geometric program minimizes a posynomial
+
+56
+00:03:38.299 --> 00:03:41.717
+with a posynomial constraint less than or equal to 1
+
+57
+00:03:41.737 --> 00:03:44.132
+and a monomial equality constraint.
+
+58
+00:03:44.152 --> 00:03:47.100
+So we have to transform the original problem
+
+59
+00:03:47.120 --> 00:03:49.988
+P1 into this geometric programming form.
+
+60
+00:03:50.272 --> 00:03:54.110
+In our original problem, we have a logarithmic term.
+
+61
+00:03:54.130 --> 00:04:00.014
+GP cannot handle logarithm, so we replace ln(1 + x) by 2x/(2 + x),
+
+62
+00:04:00.034 --> 00:04:05.458
+and the lemma shown here will provide a lower bound for this approximation.
+
+63
+00:04:05.478 --> 00:04:11.981
+At low SNR, the approximation is found to be very tight, as in this figure.
+
+64
+00:04:12.763 --> 00:04:16.446
+Figure shows 2 curves, ln(1 + x) and 2x/(2 + x),
+
+65
+00:04:16.466 --> 00:04:24.561
+which coincides at a low SNR and the error is below 4% for x ≤ 1.
+
+66
+00:04:24.939 --> 00:04:30.888
+And at a high SNR, when x > 1, 2x/(2 + x) saturates at 2 nats.
+
+67
+00:04:30.908 --> 00:04:34.005
+So it becomes a loose lower bound.
+
+68
+00:04:34.025 --> 00:04:39.734
+In our simulation, the downlink arguments falls in the saturation region.
+
+69
+00:04:39.754 --> 00:04:43.654
+As we can see in the right figure,
+
+70
+00:04:43.674 --> 00:04:47.800
+the downlink arguments falls in the saturation region
+
+71
+00:04:47.820 --> 00:04:53.191
+and this is having error of 71 to 82%.
+
+72
+00:04:53.211 --> 00:04:58.649
+Because of this, the GP based solution stays below the exact optimum.
+
+73
+00:04:59.033 --> 00:05:00.458
+After approximation,
+
+74
+00:05:00.478 --> 00:05:05.120
+we next transform the original problem P1 into a new problem P2,
+
+75
+00:05:05.140 --> 00:05:09.362
+which is the next step in transforming the problem into GP form.
+
+76
+00:05:09.728 --> 00:05:14.154
+This provides problem P2 into a ratio of two posynomials.
+
+77
+00:05:14.174 --> 00:05:17.645
+Then we use the arithmetic geometric mean inequality
+
+78
+00:05:17.665 --> 00:05:23.559
+and transform the denominator A + B in the problem P2 into a monomial.
+
+79
+00:05:23.827 --> 00:05:28.432
+AGM inequality provides a monomial term here.
+
+80
+00:05:28.452 --> 00:05:32.985
+Replacing the denominator A + B by this monomial in the
+
+81
+00:05:33.005 --> 00:05:37.088
+problem P2 turns the problem into a standard GP form.
+
+82
+00:05:37.254 --> 00:05:39.726
+We start with any feasible allocation.
+
+83
+00:05:39.746 --> 00:05:43.564
+At each iteration we compute the monomial exponent ai and bi
+
+84
+00:05:43.584 --> 00:05:48.627
+and the coefficient of the monomial Lambda at the chosen feasible tau
+
+85
+00:05:48.647 --> 00:05:51.836
+and then we will solve the resulting GP.
+
+86
+00:05:51.856 --> 00:05:57.922
+That is the objective, and moves to the new point that is a new tau.
+
+87
+00:05:59.384 --> 00:06:04.690
+Then, we will check whether the algorithm has converged or not.
+
+88
+00:06:04.710 --> 00:06:08.657
+If the optimization problem converged means we
+
+89
+00:06:08.677 --> 00:06:11.507
+will exit from the iteration to obtain the time
+
+90
+00:06:11.527 --> 00:06:13.984
+allocation or otherwise if the problem is not
+
+91
+00:06:14.004 --> 00:06:16.765
+converged means we will repeat this iteration.
+
+92
+00:06:17.252 --> 00:06:22.404
+Default simulation settings that are used in this paper are shown in this table
+
+93
+00:06:22.460 --> 00:06:28.039
+and the convergence of the proposed GP based method is confirmed in this figure.
+
+94
+00:06:28.059 --> 00:06:35.910
+Figure shows that the objective is within 3% of its final value after 10 iterations.
+
+95
+00:06:36.290 --> 00:06:42.366
+The figure here shows a comparison of the proposed GP with the benchmark schemes.
+
+96
+00:06:42.386 --> 00:06:45.389
+The GP method is the red curve.
+
+97
+00:06:45.409 --> 00:06:51.651
+GP method is found to be better compared to the baselines by up to 18% gain
+
+98
+00:06:51.671 --> 00:06:56.784
+and reaches 81 to 87% of the exact optimum here.
+
+99
+00:06:56.804 --> 00:06:59.510
+The exact optimum is the blue curve.
+
+100
+00:06:59.530 --> 00:07:03.013
+The gap that is available between these blue
+
+101
+00:07:03.033 --> 00:07:14.045
+and red curve is because of the approximation that we have said earlier.
+
+102
+00:07:14.065 --> 00:07:17.261
+And the gap grows with the HAP power
+
+103
+00:07:17.281 --> 00:07:25.647
+and about 90% will be there at 20 dBm and 78% will be there at 40 dBm.
+
+104
+00:07:26.447 --> 00:07:31.231
+We have also measured the runtime with the same solver
+
+105
+00:07:31.251 --> 00:07:35.935
+and the GP based method is found 18 to 59 times slower
+
+106
+00:07:35.955 --> 00:07:38.700
+when compared with the exact solver.
+
+107
+00:07:38.720 --> 00:07:42.246
+So for convex problem, the exact solver is preferable.
+
+108
+00:07:42.266 --> 00:07:45.005
+The value of GP is its lower bound.
+
+109
+00:07:46.294 --> 00:07:49.664
+Next, the effect of weight factor Theta is analyzed.
+
+110
+00:07:49.684 --> 00:07:54.430
+In this figure A, the GP follows the exact optimum trend
+
+111
+00:07:54.450 --> 00:07:58.709
+and reaches about 80 to 89% of the exact optimum.
+
+112
+00:07:58.729 --> 00:08:01.975
+In the figure B, we can see that as Theta
+
+113
+00:08:01.995 --> 00:08:05.296
+increase time moves from uplink to downlink
+
+114
+00:08:05.316 --> 00:08:08.979
+and at about 0.7 value of Theta we can see
+
+115
+00:08:08.999 --> 00:08:12.657
+that the whole frame goes to the downlink.
+
+116
+00:08:13.251 --> 00:08:18.775
+And the plot in Figure C is obtained after varying Theta between 0 and 1
+
+117
+00:08:18.795 --> 00:08:23.988
+and this gives a simple tradeoff between the downlink and uplink throughput.
+
+118
+00:08:24.715 --> 00:08:29.101
+Figure 6 shows the sum throughput increase with the number of users.
+
+119
+00:08:29.121 --> 00:08:32.065
+We can see that as the number of users increase,
+
+120
+00:08:32.085 --> 00:08:34.682
+the weighted sum throughput is getting increased.
+
+121
+00:08:34.702 --> 00:08:39.687
+The blue curve represents the access point
+
+122
+00:08:39.707 --> 00:08:44.508
+with 20 dBm transmit power, red curve represent the access point
+
+123
+00:08:44.528 --> 00:08:46.413
+with 30 dBm transmit power,
+
+124
+00:08:46.665 --> 00:08:51.091
+yellow curve represent the access point with 40 dBm transmit power.
+
+125
+00:08:51.111 --> 00:08:53.944
+So when transmit power of the HAP increase,
+
+126
+00:08:53.964 --> 00:08:56.920
+we can see that weighted sum throughput is increasing.
+
+127
+00:08:56.940 --> 00:09:06.097
+In the figure 7, we can see the user throughput along with the number of users.
+
+128
+00:09:06.945 --> 00:09:09.638
+This figure shows that each user throughput decrease
+
+129
+00:09:09.658 --> 00:09:12.333
+as the number of user increases in the system.
+
+130
+00:09:12.353 --> 00:09:19.079
+This is because the slot gets shorter and each user harvest less energy
+
+131
+00:09:19.099 --> 00:09:23.030
+when increasing the number of users in the system.
+
+132
+00:09:23.050 --> 00:09:28.563
+So to conclude, we solved joint downlink and uplink time allocation
+
+133
+00:09:28.583 --> 00:09:33.442
+with an iterative GP and proved that the approximation is a lower bound.
+
+134
+00:09:33.462 --> 00:09:38.552
+The GP performed better compared to the two equal time baselines by up to 18%
+
+135
+00:09:38.572 --> 00:09:41.677
+and reaches 81 to 87% of the optimum.
+
+136
+00:09:41.697 --> 00:09:46.547
+In the future, we will extend this work to interference limited systems
+
+137
+00:09:46.567 --> 00:09:50.286
+and by integrating new technologies such as IRS.
+
+138
+00:09:50.306 --> 00:09:53.468
+These are the references that are referred.
+
+139
+00:09:53.568 --> 00:09:55.603
+Thank you for everyone's attention.
+
+140
+00:09:55.623 --> 00:09:58.855
+Now if you have any questions, I am happy to take those.
+

@@ -86,6 +86,19 @@
   .bars{height:190px;margin-top:10px}
   h3.sec{font-size:22px;margin:30px 0 6px}
   .warnbox{background:#fdf3e4;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+  /* presentation video */
+  .video-box{background:#0d1a30;border-radius:14px;overflow:hidden}
+  .video-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d1a30}
+  .vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px;font-size:15px}
+  .vbar label{font-weight:600;color:var(--navy)}
+  .vbar select{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .vbar .sp{flex:1}
+  .transcript{display:none;margin-top:12px;max-height:300px;overflow:auto;background:var(--tint);border-radius:12px;padding:8px}
+  .transcript.open{display:block}
+  .transcript p{margin:0;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.5}
+  .transcript p:hover{background:#fff}
+  .transcript p.on{background:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+  .transcript time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-right:8px}
 </style>
 </head>
 <body>
@@ -93,7 +106,7 @@
 <header class="top">
   <div class="wrap">
     <a href="projects.html">← Projects</a>
-    <nav><a href="#protocol">Protocol</a><a href="#approximation">Approximation</a><a href="#results">Results</a><a href="#cite">Cite</a></nav>
+    <nav><a href="#video">Video</a><a href="#protocol">Protocol</a><a href="#approximation">Approximation</a><a href="#results">Results</a><a href="#cite">Cite</a></nav>
   </div>
 </header>
 
@@ -105,6 +118,34 @@
   <p class="affil">Karunya Institute of Technology and Sciences · Shenzhen University · Amrita Vishwa Vidyapeetham · Kuala Lumpur University of Science and Technology · Tashkent University of Information Technologies</p>
   <p class="lead">Battery-free IoT devices can run on radio energy sent by a hybrid access point (H-AP). The H-AP's frame time must be split between sending <em>information and energy</em> down to the devices and receiving their <em>data</em> back. This paper finds that split with a sequence of geometric programs (GPs).</p>
 </div>
+
+<section id="video">
+<div class="wrap">
+  <h2>Presentation video</h2>
+  <p class="sub">The 10-minute talk presented at GECOST 2027 (Session PS2B). Subtitles are off by default: choose a language below, or use the CC button in the player.</p>
+  <div class="video-box">
+    <video id="talk" controls preload="metadata" playsinline data-burned-captions
+           poster="videos/wpcn-gp-poster.jpg">
+      <source src="videos/wpcn-gp-presentation.mp4" type="video/mp4">
+      <track kind="subtitles" src="videos/subs/en.vtt" srclang="en" label="English">
+      <track kind="subtitles" src="videos/subs/zh-Hans.vtt" srclang="zh-Hans" label="中文 (简体) · Chinese">
+      <track kind="subtitles" src="videos/subs/hi.vtt" srclang="hi" label="हिन्दी · Hindi">
+      <track kind="subtitles" src="videos/subs/ml.vtt" srclang="ml" label="മലയാളം · Malayalam">
+      <track kind="subtitles" src="videos/subs/ta.vtt" srclang="ta" label="தமிழ் · Tamil">
+      Your browser cannot play this video. <a href="videos/wpcn-gp-presentation.mp4">Download the MP4</a>.
+    </video>
+  </div>
+  <div class="vbar">
+    <label for="subLang">Subtitles</label>
+    <select id="subLang"><option value="off">Off</option></select>
+    <button id="trBtn" type="button" aria-expanded="false" aria-controls="transcript">Show transcript</button>
+    <span class="sp"></span>
+    <a href="videos/wpcn-gp-presentation.mp4" download>Download video (MP4)</a>
+  </div>
+  <div id="transcript" class="transcript" aria-label="Transcript"></div>
+  <p class="note">The English captions are part of the recording itself. The translated subtitles were prepared from the English transcript; technical terms (GP, SNR, H-AP, TDMA) are kept in English.</p>
+</div>
+</section>
 
 <section id="protocol">
 <div class="wrap">
@@ -217,7 +258,7 @@
 
   <h3 class="sec">4.1 Optimized time allocation and its limitation</h3>
   <p class="sub">Below, the slot lengths are the ones that maximize the weighted sum throughput of (P1), computed live in your browser. Watch what happens to the individual users.</p>
-  <div class="warnbox"><strong>Limitation:</strong> A user harvests energy only during the <em>other</em> users' DL slots, the optimizer gives the DL time to only one or a few users and sets the other DL slots to zero; those users receive no DL information. A user that holds a DL slot harvests nothing during it, so its own UL slot may also become zero. Together with the doubly near-far effect, this can leave some users with almost no throughput. Raising the minimum slot length guarantees every user a small DL and UL slot, at a small cost in sum throughput.</div>
+  <div class="warnbox"><strong>Limitation: the sum-throughput objective is unfair.</strong> Because a user harvests energy only during the <em>other</em> users' DL slots, the optimizer gives the DL time to only one or a few users and sets the other DL slots to zero; those users receive no DL information. A user that holds a DL slot harvests nothing during it, so its own UL slot may also become zero. Together with the doubly near-far effect, this can leave some users with almost no throughput. Raising the <strong>minimum slot length</strong> guarantees every user a small DL and UL slot, at a small cost in sum throughput.</div>
   <div class="sim-grid">
     <div class="panel">
       <p class="phase" id="B-phase" aria-live="polite">&nbsp;</p>
@@ -250,7 +291,7 @@
         <dt>Unconstrained optimum</dt><dd id="B-r0">–</dd>
         <dt>Equal time allocation</dt><dd id="B-re">–</dd>
       </dl>
-      <p class="note">Throughput in bit/s/Hz. The minimum slot length is a percentage of the frame given to every DL and UL slot. </p>
+      <p class="note">Throughput in bit/s/Hz. The minimum slot length is a percentage of the frame given to every DL and UL slot. It is an illustration added for this page, not part of the paper's formulation.</p>
     </div>
   </div>
 </div>
@@ -554,6 +595,51 @@ lineChart("thSvg", [0,0.02,0.05,0.1,0.2,0.3,0.5,0.7,0.9,1], [86.9,86.6,85.9,84.5
           v => [0,0.2,0.3,0.5,0.7,0.9,1].includes(v) ? v : null, 5);
 const loop = now => { A.draw(now); Bs.draw(now); requestAnimationFrame(loop); };
 requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* Presentation video: subtitle menu, transcript, and placement above the burned-in captions */
+(function(){
+  const v=document.getElementById('talk'); if(!v) return;
+  const sel=document.getElementById('subLang'), btn=document.getElementById('trBtn'), box=document.getElementById('transcript');
+  const els=[...v.querySelectorAll('track')], tracks=els.map(e=>e.track);
+  const burned=v.hasAttribute('data-burned-captions');
+  // The recording already has English captions at the bottom, so subtitles are drawn
+  // a little higher and left of the webcam. Remove data-burned-captions from the
+  // <video> tag after uploading a version without burned-in captions.
+  function place(t){ if(!burned||!t.cues) return;
+    for(const c of t.cues){ try{ c.snapToLines=true; c.line=-4; c.position=38; c.size=66; c.align='center'; }catch(e){} } }
+  els.forEach((e,i)=>{ e.addEventListener('load',()=>{ place(tracks[i]); if(i===trIdx()) fillTranscript(); });
+    const o=document.createElement('option'); o.value=i; o.textContent=e.label; sel.appendChild(o); });
+  function current(){ return tracks.findIndex(t=>t.mode==='showing'); }
+  function trIdx(){ const c=current(); return c<0?0:c; }
+  function setLang(i){
+    tracks.forEach((t,k)=>{ t.mode = k===i ? 'showing' : (box.classList.contains('open') && k===0 && i<0 ? 'hidden' : 'disabled'); });
+    if(i>=0) place(tracks[i]);
+    fillTranscript();
+  }
+  sel.addEventListener('change',()=>setLang(sel.value==='off'?-1:+sel.value));
+  v.textTracks.addEventListener('change',()=>{ const c=current(); const want=c<0?'off':String(c);
+    if(sel.value!==want){ sel.value=want; fillTranscript(); } if(c>=0) place(tracks[c]); });
+  function fmt(s){ s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function fillTranscript(){
+    if(!box.classList.contains('open')) return;
+    const t=tracks[trIdx()];
+    if(t.mode==='disabled') t.mode='hidden';
+    if(!t.cues||!t.cues.length){ box.innerHTML='<p>Loading…</p>'; return; }
+    box.innerHTML=''; box.lang=t.language;
+    for(const c of t.cues){ const p=document.createElement('p'); p.dataset.s=c.startTime; p.dataset.e=c.endTime;
+      p.innerHTML='<time>'+fmt(c.startTime)+'</time>'; p.append(c.text);
+      p.addEventListener('click',()=>{ v.currentTime=c.startTime+0.01; v.play(); }); box.appendChild(p); }
+    mark();
+  }
+  function mark(){ if(!box.classList.contains('open')) return; const now=v.currentTime; let on=null;
+    box.querySelectorAll('p[data-s]').forEach(p=>{ const a=+p.dataset.s,b=+p.dataset.e, hit=now>=a&&now<b;
+      p.classList.toggle('on',hit); if(hit) on=p; });
+    if(on&&!v.paused){ const r=on.offsetTop-box.offsetTop; if(r<box.scrollTop||r>box.scrollTop+box.clientHeight-40) box.scrollTop=r-60; } }
+  v.addEventListener('timeupdate',mark);
+  btn.addEventListener('click',()=>{ const open=box.classList.toggle('open'); btn.textContent=open?'Hide transcript':'Show transcript';
+    btn.setAttribute('aria-expanded',open); fillTranscript(); });
 })();
 </script>
 </body>
